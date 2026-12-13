@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.0] - 2026-12-13
+
+### Added
+
+- Gutter icon on render methods of controls that navigates to the template passed to `render()` or `setFile()`, with the path worked out from `__DIR__`, `dirname()`, constants, properties and variables, or matched by its ending when its start can't be known
+- Presenter gutter icon also navigates to the template a view sets with `$this->template->setFile()`
+
 ## [1.3.0] - 2026-10-30
 
 ### Added

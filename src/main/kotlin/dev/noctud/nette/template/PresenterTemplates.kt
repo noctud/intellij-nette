@@ -5,6 +5,7 @@ import com.intellij.psi.search.FilenameIndex
 import com.intellij.psi.search.GlobalSearchScope
 import com.jetbrains.php.PhpIndex
 import com.jetbrains.php.lang.psi.elements.PhpClass
+import dev.noctud.nette.ext.distanceTo
 import dev.noctud.nette.ext.isPresenter
 import java.util.Locale.getDefault
 
@@ -69,8 +70,8 @@ object PresenterTemplates {
             .mapNotNull { it.containingFile?.virtualFile?.parent }
 
         val distances = templates
-            .filter { template -> rivalDirs.none { distance(template, it) < distance(template, presenterDir) } }
-            .associateWith { distance(it, presenterDir) }
+            .filter { template -> rivalDirs.none { template.distanceTo(it) < template.distanceTo(presenterDir) } }
+            .associateWith { it.distanceTo(presenterDir) }
 
         val nearest = distances.values.minOrNull() ?: return emptyList()
         return distances.filterValues { it == nearest }.keys.toList()
@@ -91,13 +92,6 @@ object PresenterTemplates {
             val parts = fileName.split(separator)
             parts.size > 1 && parts[0].capitalized() == name && parts[1] == view
         }
-    }
-
-    /** How far apart the template and the directory are, counted in characters as the Latte plugin does. */
-    private fun distance(template: VirtualFile, dir: VirtualFile): Int {
-        val templatePath = template.parent?.path ?: return Int.MAX_VALUE
-        val common = templatePath.commonPrefixWith(dir.path).length
-        return templatePath.length + dir.path.length - 2 * common
     }
 
     private fun String.capitalized(): String = replaceFirstChar { it.titlecase(getDefault()) }
