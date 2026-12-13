@@ -47,9 +47,10 @@ Supported Features
 * Autocompletion for component names in `$this['...']` and `$this->getComponent('...')`
 * Type inference for component access — resolves return types from `createComponent*()` methods
 * `$this->template` and `$this->getTemplate()` typed with the template class Nette picks by convention — `ProductEditTemplate` in the edit action, otherwise `ProductTemplate` in `ProductPresenter`, `MenuTemplate` in `MenuControl`
+* Gutter icon on `render*` methods of controls navigating to the template they pass to `render()` or `setFile()`. The path is worked out from `__DIR__`, `dirname()`, constants (`const` and `define()`), properties and variables; when its start can't be known, the template is found by how the path ends (`TEMPLATES_DIR . '/components/Menu.latte'`)
 
 ### Presenter methods
-* Gutter icon on `render*` and `action*` methods navigating to their Latte template, found where Nette looks for it or by the presenter and view name anywhere in the project (`Product/edit.latte`, `Product.edit.latte`, `Product-edit.latte`, `Product.latte`)
+* Gutter icon on `render*` and `action*` methods navigating to their Latte template, found where Nette looks for it or by the presenter and view name anywhere in the project (`Product/edit.latte`, `Product.edit.latte`, `Product-edit.latte`, `Product.latte`), and to the template the view sets with `$this->template->setFile()`
 * `action*`, `render*`, `handle*`, `createComponent*`, `startup`, `beforeRender`, `afterRender`, `shutdown` are marked as implicitly used
 * Nette Component subclasses are marked as implicitly used
 

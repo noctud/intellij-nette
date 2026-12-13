@@ -20,8 +20,10 @@ fun PhpClass.isNetteLinkSource(): Boolean {
 
 fun PhpClass.isInstanceOf(fqn: String): Boolean {
     var current: PhpClass? = this
+    val visited = HashSet<PhpClass>()
 
-    while (current != null) {
+    // Broken code can extend in a circle
+    while (current != null && visited.add(current)) {
         if (current.fqn == fqn) {
             return true
         }
@@ -42,6 +44,11 @@ fun PhpClass.getControls(): List<Method> {
 
 fun PhpClass.isPresenter(): Boolean {
     return isInstanceOf("\\Nette\\Application\\UI\\Presenter")
+}
+
+/** Whether this class is a Nette control, which has a template. Presenters are controls too. */
+fun PhpClass.isControl(): Boolean {
+    return isInstanceOf("\\Nette\\Application\\UI\\Control")
 }
 
 fun PhpClass.getActions(): List<Method> {
